@@ -11,7 +11,7 @@ export const useWeather = (
   return useQuery({
     queryKey: ['weather', query || ''],
     queryFn: () => {
-      if (!query) {
+      if (!query || query.trim().length <= 2) {
         throw new Error('No query provided');
       }
       return fetchWeatherData(query);

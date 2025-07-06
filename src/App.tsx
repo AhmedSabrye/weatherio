@@ -8,6 +8,7 @@ import DailyForecast from "./components/DailyForecast";
 import { useWeather } from "./hooks/useWeather";
 
 import useGeolocation from "./hooks/useGeolocation";
+import MyChart from "./components/myChart";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState<string | null>(null);
@@ -20,6 +21,11 @@ function App() {
     setSearchQuery(query);
   }
   const { data: weatherData, isPending: isLoading } = useWeather(searchQuery);
+  const chartData = weatherData?.forecast.forecastday.map(
+    (day) => day.day.maxtemp_c
+  );
+
+  console.log(chartData);
 
   const searchWeather = (query: string) => {
     if (!query.trim()) {
@@ -32,15 +38,7 @@ function App() {
 
   useGeolocation({ handleSearchQuery });
   return (
-    <div className="container mx-auto my-4 px-4 md:px-0">
-      {/* <LocationHeader
-        locationText={
-          weatherData?.location.name
-            ? `${weatherData.location.name},${weatherData.location.country}`
-            : "Cairo, Egypt"
-        }
-      /> */}
-
+    <div className="container max-w-6xl mx-auto my-4 px-6 md:px-4">
       <SearchForm onSearch={searchWeather} loading={isLoading} />
 
       {errorMessage && (
@@ -73,6 +71,10 @@ function App() {
           />
         </div>
       )}
+      <MyChart
+        ChartData={weatherData?.forecast.forecastday || []}
+        selectedDay={selectedDay}
+      />
     </div>
   );
 }

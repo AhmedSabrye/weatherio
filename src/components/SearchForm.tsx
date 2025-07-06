@@ -10,9 +10,14 @@ export interface SearchFormProps {
 
 const SearchForm: React.FC<SearchFormProps> = ({ onSearch, loading }) => {
   const [query, setQuery] = useState("");
-
+  const [errorMessage, setErrorMessage] = useState("");
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (query.trim().length <= 2) {
+      setErrorMessage("Please enter a valid location");
+      return;
+    }
+    setErrorMessage("");
     onSearch(query);
   };
 
@@ -41,6 +46,7 @@ const SearchForm: React.FC<SearchFormProps> = ({ onSearch, loading }) => {
             )}
           </button>
         </div>
+        <p className="text-red-500 mb-5">{errorMessage}</p>
       </form>
 
       {/* Location Button */}

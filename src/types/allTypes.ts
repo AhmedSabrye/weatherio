@@ -38,6 +38,7 @@ export interface HourForecast {
   chance_of_rain: number;
   feelslike_c: number;
   wind_kph: number;
+  humidity: number;
 }
 
 export interface ForecastDay extends CurrentWeather{

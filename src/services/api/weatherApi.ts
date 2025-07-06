@@ -1,5 +1,9 @@
-const API_KEY = "907e71780d684469b56113223251805";
+const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 const BASE_URL = "https://api.weatherapi.com/v1";
+
+
+
+
 export const fetchWeatherData = async (query: string) => {
   const apiUrl = `${BASE_URL}/forecast.json?key=${API_KEY}&q=${encodeURIComponent(
     query
@@ -13,6 +17,9 @@ export const fetchWeatherData = async (query: string) => {
   return response.json();
 };
 
+
+
+// extra icons for better ui
 export const weatherIcons = {
   sunny: "https://cdn-icons-png.flaticon.com/512/979/979585.png",
   clear: "https://cdn-icons-png.flaticon.com/512/979/979585.png",
