@@ -13,15 +13,7 @@ import type { ForecastDay, HourForecast } from "../types/allTypes";
 import { useState } from "react";
 import ConditionButton, { HowManyDaysDisplayed } from "./ui/CustomButton";
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 const conds = ["temp_c", "humidity", "wind_kph"];
 const days = [
@@ -43,13 +35,7 @@ const days = [
     dash: [10, 10],
   },
 ];
-export default function MyChart({
-  ChartData,
-  selectedDay,
-}: {
-  ChartData: ForecastDay[];
-  selectedDay: number;
-}) {
+export default function MyChart({ ChartData, selectedDay }: { ChartData: ForecastDay[]; selectedDay: number }) {
   const options = {
     responsive: true,
     plugins: {
@@ -72,9 +58,7 @@ export default function MyChart({
   const [displayedCondition, setDisplayedCondition] = useState(2);
   const [howManyDays, setHowManyDays] = useState(1);
 
-  const datasets =
-    getSelectedData(howManyDays, displayedCondition, ChartData, selectedDay) ||
-    [];
+  const datasets = getSelectedData(howManyDays, displayedCondition, ChartData, selectedDay) || [];
 
   const data = {
     labels,
@@ -82,15 +66,9 @@ export default function MyChart({
   };
 
   return (
-    <div>
-      <ConditionButton
-        displayedData={displayedCondition}
-        setDisplayedData={setDisplayedCondition}
-      />
-      <HowManyDaysDisplayed
-        howManyDays={howManyDays}
-        setHowManyDays={setHowManyDays}
-      />
+    <div className="max-w-5xl mx-auto mb-24">
+      <ConditionButton displayedData={displayedCondition} setDisplayedData={setDisplayedCondition} />
+      <HowManyDaysDisplayed howManyDays={howManyDays} setHowManyDays={setHowManyDays} />
 
       <Line options={options} data={data} />
     </div>
@@ -108,9 +86,7 @@ function getSelectedData(
     return [
       {
         label: c.slice(0, 1).toUpperCase() + c.slice(1),
-        data: ChartData?.[selectedDay]?.hour.map(
-          (h) => h[c as keyof HourForecast]
-        ),
+        data: ChartData?.[selectedDay]?.hour.map((h) => h[c as keyof HourForecast]),
         borderColor: "rgb(255, 99, 132)",
         backgroundColor: "rgba(255, 99, 132, 0.5)",
       },
