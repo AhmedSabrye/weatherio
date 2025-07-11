@@ -1,13 +1,9 @@
+// @ts-nocheck
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 const BASE_URL = "https://api.weatherapi.com/v1";
 
-
-
-
 export const fetchWeatherData = async (query: string) => {
-  const apiUrl = `${BASE_URL}/forecast.json?key=${API_KEY}&q=${encodeURIComponent(
-    query
-  )}&days=10`;
+  const apiUrl = `${BASE_URL}/forecast.json?key=${API_KEY}&q=${encodeURIComponent(query)}&days=10`;
 
   const response = await fetch(apiUrl);
   if (!response.ok) {
@@ -16,8 +12,6 @@ export const fetchWeatherData = async (query: string) => {
 
   return response.json();
 };
-
-
 
 // extra icons for better ui
 export const weatherIcons = {

@@ -31,7 +31,7 @@ export function HowManyDaysDisplayed({howManyDays, setHowManyDays}: {howManyDays
   )
 } 
 
-const Button = ({displayedData, setDisplayedData, label, index, className}: {displayedData: number, setDisplayedData: (data: number) => void, label: string, index: number, className?: string}) => {
+const Button = ({displayedData, setDisplayedData, label, index}: {displayedData: number, setDisplayedData: (data: number) => void, label: string, index: number}) => {
   return (
     <button
       className={`px-6 py-3 w-50 text-base font-semibold transition-colors duration-200 focus:outline-none ${

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback, useState } from "react";
+import { useRef } from "react";
 import type { HourForecast, WeatherLocation } from "../types/allTypes";
 import { FaThermometerHalf, FaWind } from "react-icons/fa";
 import { CiCloudDrizzle } from "react-icons/ci";
