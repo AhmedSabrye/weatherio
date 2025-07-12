@@ -51,7 +51,7 @@ function App() {
 
         {!isLoading && weatherData && (
           <>
-            <div className="flex flex-col gap-4 h-[calc(100vh-150px)]">
+            <div className="flex flex-col gap-4 min-h-[900px] max-h-[1200px] ">
               <div className="flex flex-col md:flex-row justify-between  align-start mb-4">
                 <CurrentWeather key={searchQuery} weatherData={weatherData} />
 
