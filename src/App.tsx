@@ -8,7 +8,7 @@ import DailyForecast from "./components/DailyForecast";
 import { useWeather } from "./hooks/useWeather";
 
 import useGeolocation from "./hooks/useGeolocation";
-import MyChart from "./components/myChart";
+import WeatherChart from "./components/WeatherChart";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState<string | null>(null);
@@ -68,7 +68,7 @@ function App() {
                 hourlyData={weatherData.forecast.forecastday[selectedDay].hour}
               />
             </div>
-            <MyChart ChartData={weatherData?.forecast.forecastday || []} selectedDay={selectedDay} />
+            <WeatherChart ChartData={weatherData?.forecast.forecastday || []} selectedDay={selectedDay} />
           </>
         )}
       </div>
