@@ -34,6 +34,7 @@ function App() {
   return (
     <div className="relative z-10 overflow-hidden">
       <div className="container max-w-8xl mx-auto my-4 px-6 md:px-4 relative">
+        <h1 className="text-3xl font-bold text-center mb-4">hola amigos</h1>
         <SearchForm onSearch={searchWeather} loading={isLoading} />
 
         {errorMessage && (
